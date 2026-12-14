@@ -37,3 +37,6 @@ Full product built in translation-app-customize per docs/plan/v1.0-translation-a
 ## Update 2026-12-14 19:58 — fixed "app opens but shows nothing"
 - Root cause: dashboard window was visible:false (tray-only design) -> user saw nothing. Changed to visible:true, rebuilt, verified MainWindowTitle = "Translation App - Dashboard".
 - Also: host port 5432 was taken by another project's postgres container -> moved our compose DB to 127.0.0.1:5433 (DATABASE_URL updated in .env/.env.example). Machine froze during one release build (Tauri MSVC compile is heavy) — build completed fine on retry (34s incremental).
+
+## Update 2026-12-14 20:06 — fixed "Edge error page" in release exe
+- Root cause: Tauri 2.x sets cfg(dev) unless the `custom-protocol` feature is enabled, so plain `cargo build --release` loaded devUrl (localhost:1420) instead of embedded ../dist. Fixed by adding `custom-protocol` to the tauri dep; rebuilt; relaunched; screenshot captured at docs/reports/e2e/M7/images/dashboard-running.png showing the real dashboard shell (tabs render, logo in title bar).
