@@ -7,4 +7,4 @@
   - `.agents/rules/project-harness.md`
   - `.agents/rules/model-routing.md` (Orchestrator / Gemini 4 Neon High, Carbon, Neon, Hydrogen)
   - `.agents/skills/memory-sync/SKILL.md`
-- Kept `memory-bank/` as an independent gitignored repo (no Git submodule), fixed verify-before-merge in `scripts/memory-pull.sh`, and configured branch `aim2-harvard` for remote `https://github.com/NguyenVanQThanh/memory-bank.git`.
+- Kept `memory-bank/` as an independent gitignored repo (no Git submodule), fixed verify-before-merge in `scripts/memory-pull.sh`, and configured a per-project branch for remote `https://github.com/NguyenVanQThanh/memory-bank.git`.

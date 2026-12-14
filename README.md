@@ -7,7 +7,7 @@ branch off `init-memory` to start memory for a new repo.
 ## Branch-per-repo convention
 
 - **Each branch = one specific repo's memory.** Branch name = repo slug,
-  e.g. `aim2-harvard`, `bazi-main`, `ace-core-service`.
+  e.g. `bazi-main`, `ace-core-service`, `translation-app-customize`.
 - **`init-memory` is the default/template branch** (this one). It holds the
   blank skeleton only — never commit real memories to it.
 - **Creating memory for a new repo:**

@@ -1,7 +1,7 @@
-# 2026-12-14 — translation-app-customize: harness clone + v1.0 plan for local translation/vocab app
+# 2026-12-14 — translation-app-customize: harness setup + v1.0 plan for local translation/vocab app
 
-- Cloned the full harness (.claude/pstack, .vibe, .agents, AGENTS.md/CLAUDE.md/MEMORY.md, scripts) from AIM-2-harvard into translation-app-customize; renamed all repo refs to `translation-app-customize` (branch/mem0 user id/config headers included); pstack upstream left untouched.
-- Re-scoped domain in `.agents/rules/project-harness.md` (section 4), `.agents/README.md`, `.agents/rules/model-routing.md` from AIM-2 to the translation app.
+- Cloned the full harness (.claude/pstack, .vibe, .agents, AGENTS.md/CLAUDE.md/MEMORY.md, scripts) from the previous project repo into translation-app-customize; renamed all repo refs to `translation-app-customize` (branch/mem0 user id/config headers included); pstack upstream left untouched.
+- Scoped domain in `.agents/rules/project-harness.md` (section 4), `.agents/README.md`, `.agents/rules/model-routing.md` to the translation app.
 - Wrote the researched v1.0 plan at `docs/plan/v1.0-translation-app-plan.md`.
 
 ## v1.0 product (user requirements)
@@ -13,8 +13,18 @@
 - Rust + Tauri v2: tray + dashboard window + always-on-top popup, webview UI, small single binary.
 - PostgreSQL 16 in Docker + sqlx (compile-time checked, migrations); schema identical to future cloud.
 - EN-EN: Princeton WordNet loaded into Postgres full-text search. EN<->VI: LibreTranslate/Argos container (offline, CPU) behind a `TranslationProvider` trait (cloud API swappable later).
-- AI conversation: local Ollama (127.0.0.1:11434) with SSE streaming via reqwest; cloud API optional fallback.
 - Text capture hybrid: uiautomation-rs -> windows-rs Win32 -> clipboard fallback; trigger via global hotkey and/or UIA selection event.
 - No RabbitMQ/Kafka in v1.0 (overkill for single-user local): in-process tokio broadcast event bus + Postgres outbox table behind an `EventBus` trait; broker reserved for the cloud version.
 - Mindmap: topics adjacency list (parent_id) + topic_links edge table; recursive CTE traversal.
-- Milestones M1 (skeleton+DB) -> M2 (popup translate) -> M3 (dashboard stats) -> M4 (mindmap) -> M5 (exercises incl. IELTS) -> M6 (AI chat) -> M7 (installer/polish).
+
+## AI Conversation — dual mode (updated 2026-12-14)
+- **Priority: Mistral API key (La Plateforme)** — OpenAI-compatible `POST https://api.mistral.ai/v1/chat/completions`, `Authorization: Bearer $MISTRAL_API_KEY`, SSE via `stream: true` (`data: [DONE]` terminator). Key lives ONLY in local `.env` (gitignored + tool-denylisted), never in code/repo.
+- **Fallback/offline: Ollama local** (`127.0.0.1:11434`, same SSE shape).
+- Mode toggle button in chat UI + popup ("AI: Mistral | Local"), persisted in `settings` table; `ChatProvider` trait with `MistralProvider` / `OllamaProvider`.
+- Model pick (Dec 2026 pricing): default chat = `mistral-small-latest` class (Small 4: 256K ctx, ~$0.15 in / $0.60 out per 1M tokens); escalate to Mistral Large 4 (1M ctx, $0.70/$2.10) for complex explanations; Medium 3.5 ($1.50/$7.50) for agentic tasks. Model selectable in settings.
+
+## Testing strategy (added 2026-12-14)
+- Smoke test per milestone: `scripts/smoke-test.ps1` + Rust `tests/smoke.rs` — app starts, DB ping OK, popup on synthetic hotkey, translate non-empty, first chat token streamed; exit 0/1 gate.
+- Autobot: `crates/autobot` drives the real app via tauri-driver/thirtyfour (webview) + enigo/uiautomation-rs (inject selection into a sacrificial Notepad window) -> assert popup -> add-to-list -> assert DB row; scripted exercise + chat turn with stub provider (offline-safe).
+- E2E report per phase: autobot runs `tests/e2e/phase-Mx/`; `scripts/gen-e2e-report.ps1` collects pass/fail + screenshots (webview via Playwright/tauri-driver; full desktop incl. popup via `screenshot` crate / GDI) into `docs/reports/e2e/Mx/report.md` + `images/*.png`.
+- Milestones M1 (skeleton+DB) -> M2 (popup translate) -> M3 (dashboard stats) -> M4 (mindmap) -> M5 (exercises incl. IELTS) -> M6 (AI chat dual-mode) -> M7 (installer/polish).
