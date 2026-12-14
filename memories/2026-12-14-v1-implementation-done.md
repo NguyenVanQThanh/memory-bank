@@ -21,3 +21,10 @@ Full product built in translation-app-customize per docs/plan/v1.0-translation-a
 
 ## Fixes applied during bring-up
 - package renamed core → app-core (sysroot collision); reqwest multipart feature; sqlx migrate path ../../migrations; seed SQL FK-safe (parents first, name-based refs) + column-count fix; exercise_type enum cast ::text; placeholder renumber in record_attempt.
+
+## Update 2026-12-14 19:30 — real Windows build DONE
+- Installed Rust (cargo 1.100.1, MSVC via VS2022) on the host; `npm install && npm run build` (vite, es2022 target for top-level await) OK.
+- Logo (user-provided 1024x1024 PNG) set as `src-tauri/icons/icon.png` (converted to RGBA) + generated `icon.ico`.
+- `cargo build --release` succeeded: **D:\Code\translation-app-customize\target\release\translation-app.exe** (~19.8 MB). Smoke-ran the exe: starts and stays alive (no crash).
+- Fixes during Windows bring-up: global-hotkey 0.7 API (hotkey::HotKey + GlobalHotKeyEvent::receiver), uiautomation 0.25 `patterns::UITextPattern`, tauri setup closure error type, Send future (tray moved out of async block), icon RGBA requirement, vite es2022 target.
+- Runtime needs: Postgres via `docker compose up -d db` and `.env` (DATABASE_URL; MISTRAL_API_KEY left for the user).
