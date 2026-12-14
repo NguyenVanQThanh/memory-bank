@@ -27,4 +27,12 @@
 - Smoke test per milestone: `scripts/smoke-test.ps1` + Rust `tests/smoke.rs` — app starts, DB ping OK, popup on synthetic hotkey, translate non-empty, first chat token streamed; exit 0/1 gate.
 - Autobot: `crates/autobot` drives the real app via tauri-driver/thirtyfour (webview) + enigo/uiautomation-rs (inject selection into a sacrificial Notepad window) -> assert popup -> add-to-list -> assert DB row; scripted exercise + chat turn with stub provider (offline-safe).
 - E2E report per phase: autobot runs `tests/e2e/phase-Mx/`; `scripts/gen-e2e-report.ps1` collects pass/fail + screenshots (webview via Playwright/tauri-driver; full desktop incl. popup via `screenshot` crate / GDI) into `docs/reports/e2e/Mx/report.md` + `images/*.png`.
-- Milestones M1 (skeleton+DB) -> M2 (popup translate) -> M3 (dashboard stats) -> M4 (mindmap) -> M5 (exercises incl. IELTS) -> M6 (AI chat dual-mode) -> M7 (installer/polish).
+- Milestones M1 (skeleton+DB) -> M2 (popup translate) -> M3 (dashboard stats) -> M4 (mindmap) -> M5 (exercises incl. IELTS) -> M6 (AI chat dual-mode + voice) -> M7 (installer/polish).
+
+## Voice conversation mode (added 2026-12-14, plan §3.2)
+- Flow: mic (`cpal`) -> STT -> ChatProvider (Mistral API | Ollama) SSE stream -> TTS reply -> playback (`rodio`).
+  - STT by mode: Local = Windows SpeechRecognizer via `windows-rs` (MSIX packaged app) or whisper.cpp offline; Mistral = Voxtral Transcribe Realtime (~$0.008/min). WebView2 has NO Web Speech API -> native bridge required.
+  - TTS by mode: Local = `SpeechSynthesizer` (OneCore, offline) or Piper (`piper-rs`); Mistral = Voxtral TTS.
+- Session lifecycle: AI proposes a **mission** at session start and tracks it; when mission achieved, AI suggests ending the session; a dedicated STT grammar ("kết thúc" / "end session" / "stop" / "tạm biệt") ends the session instantly at the STT layer (ended_reason=voice_command), plus UI button/hotkey.
+- Persistence per ended session: full **transcript** in `messages` (with optional audio_url) + AI-generated **review report** in new `session_reviews` table (summary, strengths, weaknesses, new_vocabulary, mission_result, suggested_next, provider/model) — viewable/exportable in dashboard Reports tab.
+- E2E (phase M6) must cover: voice-command instant end <1s, mission-completed -> AI-suggested end, and assert transcript + review row exist for every ended session.
