@@ -36,3 +36,7 @@
 - Session lifecycle: at session start the **user picks a difficulty** (easy/medium/hard or level 1–5, stored in `conversations.difficulty`) and the AI proposes **1..N missions** accordingly (easy=1, medium=2–3, hard=4–5), each tracked in its own `session_missions` row (pending/achieved/skipped); when all missions are done, AI suggests ending the session; a dedicated STT grammar ("kết thúc" / "end session" / "stop" / "tạm biệt") ends the session instantly at the STT layer (ended_reason=voice_command), plus UI button/hotkey.
 - Persistence per ended session: full **transcript** in `messages` (with optional audio_url) + AI-generated **review report** in new `session_reviews` table (summary, strengths, weaknesses, new_vocabulary, per-mission results JSONB, suggested_next, provider/model) — viewable/exportable in dashboard Reports tab.
 - E2E (phase M6) must cover: voice-command instant end <1s, difficulty -> mission count (1 vs 4–5), all-missions-done -> AI-suggested end, and assert transcript + `session_missions` rows + review row exist for every ended session.
+
+## Repo conventions (added 2026-12-14)
+- **English only**: all source files, code comments, docs, and commit messages in translation-app-customize are written in English (rule added to AGENTS.md, CLAUDE.md, .agents/rules/project-harness.md). User-facing chat with the agent may be Vietnamese, but anything committed is English.
+- v1.0 plan rewritten in English at `docs/plan/v1.0-translation-app-plan.md`.
