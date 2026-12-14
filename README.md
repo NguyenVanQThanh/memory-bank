@@ -1,19 +1,20 @@
 # Second Memory Brain (remote)
 
 Private GitHub repo acting as the remote brain for agent projects.
+**Default branch: `init-memory`** — a blank template. Clone this repo and
+branch off `init-memory` to start memory for a new repo.
 
 ## Branch-per-repo convention
 
 - **Each branch = one specific repo's memory.** Branch name = repo slug,
   e.g. `aim2-harvard`, `bazi-main`, `ace-core-service`.
-- **`sampl/main` is the template branch.** It holds the skeleton
-  (`README.md`, `INDEX.md`, `sketches/`, `memories/`) and nothing else.
-  Never commit real memories to it.
+- **`init-memory` is the default/template branch** (this one). It holds the
+  blank skeleton only — never commit real memories to it.
 - **Creating memory for a new repo:**
   ```bash
-  git fetch origin sampl/main
-  git checkout -b <new-repo-slug> origin/sampl/main   # 1 new branch = 1 new repo
-  # fill sketches/<new-repo-slug>.md, add memories/, update INDEX.md
+  git clone https://github.com/<you>/memory-bank.git && cd memory-bank
+  git checkout -b <new-repo-slug> init-memory   # 1 new branch = 1 new repo
+  # fill sketches/<topic>.md, add memories/, update INDEX.md
   git add -A && git commit -m "init memory: <new-repo-slug>"
   git push -u origin <new-repo-slug>
   ```
@@ -31,7 +32,7 @@ Private GitHub repo acting as the remote brain for agent projects.
 ├── sketches/           # one <topic>.md per area: structure, purpose, decisions
 ├── memories/           # dated entries: YYYY-MM-DD-<topic>.md
 ├── INDEX.md            # index of sketches + memories (SHA-256 tracked)
-└── README.md           # this file (copied from sampl/main)
+└── README.md           # this file (from init-memory)
 ```
 
 ## Sync protocol (from the agent project side)
@@ -42,5 +43,3 @@ Private GitHub repo acting as the remote brain for agent projects.
   `.vibe/harness/memory-security.toml` (`index_sha256`). Pull verifies the
   fingerprint before merging; push updates it.
 - Auth: git credential helper / PAT for the private repo — never committed.
-  Repo URL comes from env `MEMORY_BRAIN_REPO`, e.g.
-  `https://github.com/<you>/second-memory-brain.git`.
