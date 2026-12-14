@@ -1,0 +1,23 @@
+# 2026-12-14 — v1.0 implementation completed (M1–M7) + verification results
+
+Full product built in translation-app-customize per docs/plan/v1.0-translation-app-plan.md.
+
+## What was built (per phase)
+- M1: Rust workspace (app-core, capture, autobot, src-tauri/Tauri v2), docker-compose (postgres:16 @127.0.0.1, libretranslate profile), sqlx migrations 0001 (full schema) + 0002 (seed: 7 topics, 3 links, 5 vocab, 6 exercises, 2 self-written IELTS tests), .env.example, Tauri skeleton (tray + dashboard + always-on-top popup windows).
+- M2: capture crate (Windows-only UIA via uiautomation-rs → clipboard via arboard; global hotkey via global-hotkey; non-Windows stubs), TranslationProvider trait (Hybrid = WordNet-in-Postgres EN-EN + LibreTranslate EN↔VI; Mock), popup flow + add-to-study-list.
+- M3: dashboard stats (vocab count, exercises done/pending, usage time, ended sessions), app_sessions tracking, dashboard UI tab + IPC commands.
+- M4: mindmap — topics adjacency list + topic_links, vis-network view in webview.
+- M5: exercises (6 seeded, enum types incl. IELTS reading/listening), exercise_attempts scoring, IELTS tab.
+- M6: ChatProvider trait — MistralProvider (priority; api.mistral.ai/v1/chat/completions, Bearer from .env, SSE) + OllamaProvider (local) + StubProvider; SSE parser; UI mode toggle; voice Stt/Tts traits + VoxtralStt + stubs; session lifecycle: difficulty → 1..N missions (easy=1/medium=3/hard=5), voice end-command grammar ("kết thúc"/"end session"/"stop"/"tạm biệt") ends instantly pre-model, AI-suggested end when all missions done, transcript in messages + AI review in session_reviews; Reports tab.
+- M7: tauri.conf.json (dashboard+popup), tray menu, hotkey wiring, MSIX bundle target, README, scripts (smoke-test.ps1, gen-e2e-report.ps1, ci-verify.sh).
+
+## Verification (real runs, 2026-12-14, rust:latest container vs real Postgres 16 via docker compose)
+- `cargo test -p app-core`: 9 passed, 0 failed (unit + smoke).
+- autobot phases: M1 GREEN, M2 GREEN, M3 GREEN, M4 GREEN, M5 GREEN, M6 GREEN — `scripts/ci-verify.sh` exit 0.
+- Per-phase reports: docs/reports/e2e/M1..M7/report.md.
+
+## Known environment limitation
+- This CI sandbox is headless Linux: Tauri GUI build (MSIX) and native Windows capture/hotkey/STT/TTS run only on Windows; GUI screenshots (docs/reports/e2e/*/images/) are produced on a Windows desktop via autobot + gen-e2e-report.ps1. All API/DB/logic layers are verified green here.
+
+## Fixes applied during bring-up
+- package renamed core → app-core (sysroot collision); reqwest multipart feature; sqlx migrate path ../../migrations; seed SQL FK-safe (parents first, name-based refs) + column-count fix; exercise_type enum cast ::text; placeholder renumber in record_attempt.
