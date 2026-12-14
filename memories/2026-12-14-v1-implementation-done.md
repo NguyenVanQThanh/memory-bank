@@ -28,3 +28,8 @@ Full product built in translation-app-customize per docs/plan/v1.0-translation-a
 - `cargo build --release` succeeded: **D:\Code\translation-app-customize\target\release\translation-app.exe** (~19.8 MB). Smoke-ran the exe: starts and stays alive (no crash).
 - Fixes during Windows bring-up: global-hotkey 0.7 API (hotkey::HotKey + GlobalHotKeyEvent::receiver), uiautomation 0.25 `patterns::UITextPattern`, tauri setup closure error type, Send future (tray moved out of async block), icon RGBA requirement, vite es2022 target.
 - Runtime needs: Postgres via `docker compose up -d db` and `.env` (DATABASE_URL; MISTRAL_API_KEY left for the user).
+
+## Update 2026-12-14 19:36 — app launched + desktop shortcut created
+- Postgres running (docker compose), translation-app.exe running in background (tray app, PID tracked).
+- Desktop shortcut created: C:\Users\Thanh\OneDrive\Desktop\Translation App.lnk -> target\release\translation-app.exe, working dir = repo root (so .env loads), icon = src-tauri\icons\icon.ico (user logo).
+- User filled MISTRAL_API_KEY in .env; chat defaults to Mistral mode (mistral-small-latest).
