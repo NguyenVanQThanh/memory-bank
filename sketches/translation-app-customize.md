@@ -13,8 +13,8 @@ translation-app-customize/
 │   ├── capture/               # Windows-only 3-tier selection capture (UIA -> Win32 EM_GETSEL/WM_GETTEXT -> Ctrl+C+restore), cursor pos, hotkey, startup
 │   └── autobot/               # e2e driver per phase (M1..M6) against real Postgres
 ├── src-tauri/                 # Tauri v2 desktop shell (single tray icon + menu, dashboard + popup windows, IPC commands)
-├── src/ + index.html + popup.html   # Vite + Vanilla JS 8-tab dark SPA & always-on-top quick-translate popup
-├── migrations/0001..0003      # Postgres schema, seed data, vocab unique index + wordnet_entries + default settings
+├── src/ + index.html + popup.html   # Vite + Vanilla JS Lazy Learn SPA (unified Vocabulary + SRS Progress, Mindmap, Practice, IELTS, AI Chat, Reports, Settings, Quick Translate) & always-on-top popup
+├── migrations/0001..0005      # Postgres schema, seed data, WordNet entries, exercise engine v2 (vocab_progress L1-L5, IELTS config), and review fixes
 ├── scripts/                   # memory-pull/push, smoke-test, gen-e2e-report, ci-verify, import-wordnet.py
 ├── docker-compose.yml         # postgres:16 (127.0.0.1:5433) + libretranslate (profile: translate)
 └── docs/plan + docs/reports   # v1.0 plan and per-phase e2e reports
