@@ -13,3 +13,4 @@
 - 2026-12-16 — memories/2026-12-16-exercise-status-dashboard-rich-translate.md — exercise status workflow (todo/doing/done/archived tabs + A-F grades), dashboard 1d/7d/30d tracking with streak, rich translation (synonyms/antonyms/word forms/collocations/examples/register/frequency via lookup_word_rich_cmd + migration 0006)
 - 2026-12-16 — memories/2026-12-16-voice-streaming-fixes.md — Voxtral STT model fix (voxtral-mini-latest / realtime-3), streaming mic via WebSocket + stt-partial events (SSE-like), per-sentence AI TTS buttons in chat
 - 2026-12-16 — exercise completion persistence: migration 0007 external_key upsert, completion toast/banner, reports exercise-attempts section with grades
+- [2026-12-16-reports-crash-fix](memories/2026-12-16-reports-crash-fix.md) — Reports view crash root cause (enum decode panic under panic=abort) and fix
