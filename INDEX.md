@@ -21,3 +21,4 @@
 - [2026-12-17-sherpa-onnx-integration](memories/2026-12-17-sherpa-onnx-integration.md) — local vi STT via sherpa-onnx OfflineRecognizer verified 3/3, TTS local dropped (v2 espeak), deploy plan doc added
 - [2026-12-17-phase-b-cloud-server](memories/2026-12-17-phase-b-cloud-server.md) — axum app-server (health/auth/chat-SSE/STT HTTP+WS), Dockerfile.server + compose.prod + Caddy, desktop api_base_url adapter; verified via curl/WS live
 - [2026-12-17-exercise-archive-ai-grading-ui](memories/2026-12-17-exercise-archive-ai-grading-ui.md) — archive-all exercises + unarchive, hybrid fuzzy+LLM-judge grading (ai_grade_answer_cmd), exercise session UI 2-column redesign
+- [2026-12-17-listening-fixes-listening-fill](memories/2026-12-17-listening-fixes-listening-fill.md) — transcript hidden until submit + replay, TTS strips speaker labels, submit toast/báo cáo, new listening_fill exercise type (migration 0009 + generator + UI)
