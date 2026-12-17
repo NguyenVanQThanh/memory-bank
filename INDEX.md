@@ -16,3 +16,4 @@
 - [2026-12-16-reports-crash-fix](memories/2026-12-16-reports-crash-fix.md) — Reports view crash root cause (enum decode panic under panic=abort) and fix
 - [2026-12-16-practice-reports-fixes](memories/2026-12-16-practice-reports-fixes.md) — icon set completed, trashed exercises excluded from pending generations, reports pagination + click-through + dates
 - [2026-12-17-practice-autofill-trash-pagination](memories/2026-12-17-practice-autofill-trash-pagination.md) — autofill dropdown off, trash isolated from "Tất cả", exercise grid paginated 9/page
+- [2026-12-17-daily-loop-first-run](memories/2026-12-17-daily-loop-first-run.md) — cron loop 779b57ec (daily 09:00) created; first run: exerciseStatusOf dbId fallback bug fix, memoized topic descendant counts, exercise SRS review plan
