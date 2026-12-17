@@ -18,3 +18,4 @@
 - [2026-12-17-practice-autofill-trash-pagination](memories/2026-12-17-practice-autofill-trash-pagination.md) — autofill dropdown off, trash isolated from "Tất cả", exercise grid paginated 9/page
 - [2026-12-17-daily-loop-first-run](memories/2026-12-17-daily-loop-first-run.md) — cron loop 779b57ec (daily 09:00) created; first run: exerciseStatusOf dbId fallback bug fix, memoized topic descendant counts, exercise SRS review plan
 - [2026-12-17-sherpa-onnx-voice-research](memories/2026-12-17-sherpa-onnx-voice-research.md) — sherpa-onnx local STT/TTS research: zipformer-vi-30M-int8 streaming model ~100MB, Rust crate embed directly in Tauri or rust-asr-server sidecar WS; Kokoro TTS multilingual incl. VI
+- [2026-12-17-sherpa-onnx-integration](memories/2026-12-17-sherpa-onnx-integration.md) — local vi STT via sherpa-onnx OfflineRecognizer verified 3/3, TTS local dropped (v2 espeak), deploy plan doc added
