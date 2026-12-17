@@ -14,3 +14,4 @@
 - 2026-12-16 — memories/2026-12-16-voice-streaming-fixes.md — Voxtral STT model fix (voxtral-mini-latest / realtime-3), streaming mic via WebSocket + stt-partial events (SSE-like), per-sentence AI TTS buttons in chat
 - 2026-12-16 — exercise completion persistence: migration 0007 external_key upsert, completion toast/banner, reports exercise-attempts section with grades
 - [2026-12-16-reports-crash-fix](memories/2026-12-16-reports-crash-fix.md) — Reports view crash root cause (enum decode panic under panic=abort) and fix
+- [2026-12-16-practice-reports-fixes](memories/2026-12-16-practice-reports-fixes.md) — icon set completed, trashed exercises excluded from pending generations, reports pagination + click-through + dates
