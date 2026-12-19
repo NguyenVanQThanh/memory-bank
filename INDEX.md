@@ -24,3 +24,4 @@
 - [2026-12-17-listening-fixes-listening-fill](memories/2026-12-17-listening-fixes-listening-fill.md) — transcript hidden until submit + replay, TTS strips speaker labels, submit toast/báo cáo, new listening_fill exercise type (migration 0009 + generator + UI)
 - [2026-12-17-exercise-inline-grading-tiers](memories/2026-12-17-exercise-inline-grading-tiers.md) — inline blank inputs, TTS pause for blanks, AI grades A/B/C/F (choice never AI-graded), completed status persisted, generation type picker with base-form options
 - [2026-12-18-ipa-pronunciation](memories/2026-12-18-ipa-pronunciation.md) — IPA backfill from ipa-dict en_US (42k words) + prominent IPA display in rich dict & vocab lists
+- [2026-12-19-daily-loop-duration-fix](memories/2026-12-19-daily-loop-duration-fix.md) — daily loop run #2: hardcoded durationSec replaced with real elapsed time in all DB-exercise paths, listening_fill answer normalization hoisted, attempt sync queue plan
