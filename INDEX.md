@@ -26,3 +26,4 @@
 - [2026-12-18-ipa-pronunciation](memories/2026-12-18-ipa-pronunciation.md) — IPA backfill from ipa-dict en_US (42k words) + prominent IPA display in rich dict & vocab lists
 - [2026-12-19-daily-loop-duration-fix](memories/2026-12-19-daily-loop-duration-fix.md) — daily loop run #2: hardcoded durationSec replaced with real elapsed time in all DB-exercise paths, listening_fill answer normalization hoisted, attempt sync queue plan
 - [2026-12-20-daily-loop-render-race](memories/2026-12-20-daily-loop-render-race.md) — daily loop run #3: renderSeq race guard in async render(), skip re-upsert of known built-ins, reports keyset pagination plan
+- [2026-12-21-daily-loop-utf8-repair](memories/2026-12-21-daily-loop-utf8-repair.md) — daily loop run #4: repair_json rewritten char-based (was corrupting UTF-8/Vietnamese in strings), structured command errors plan
