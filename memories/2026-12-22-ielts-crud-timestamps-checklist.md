@@ -22,3 +22,7 @@ User had to ask twice for basics on the "Đề trong CSDL" (ielts_tests) list:
 - repair_json v2 before failing on invalid model JSON.
 - Kill running translation-app.exe before cargo build (file lock); CARGO_BUILD_JOBS=2.
 - Build via nohup background + poll /tmp/buildN.log (bash tool times out at 120s).
+
+## Update 2026-12-23 — IELTS generation must be per-part
+- LLM reply for a full 40-question test gets truncated ("EOF while parsing a list") → generate ONE part per call: Reading passage 1-3 / Listening section 1-4, max 10 questions, user-picked question types (chips), duration scales (20 min passage / 10 min section).
+- ChatProvider now has `complete_with_max_tokens` / `stream_chat_with_max_tokens` (ChatRequest carries optional max_tokens); gen_ielts_test uses Some(16384).
